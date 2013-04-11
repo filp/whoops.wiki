@@ -2,6 +2,8 @@
 
 - [`Whoops\Run`](#whoops-run)
 - [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract)
+- [`Whoops\Exception\Inspector`](#inspector)
+- [`Whoops\Exception\Frame`](#frame)
 
 ## <a name="whoops-run"></a> `Whoops\Run`
 
@@ -98,15 +100,88 @@ HandlerInterface::setInspector( Whoops\Exception\Inspector $inspector)
 // Sets the Exception for this handler to handle
 HandlerInterface::setException( Exception $exception )
  #=> null
+```
 
+## <a name="inspector"></a> `Whoops\Exception\Inspector`
 
-** GETTERS **
-Handler::getRun()
- #=> Whoops\Run
+The `Inspector` class provides methods to inspect an exception instance, with particular focus on its frames/stack-trace.
 
-Handler::getInspector()
- #=> Whoops\Exception\Inspector
+### Methods
 
-Handler::getException()
+```php
+Inspector::__construct( Exception $exception )
+ #=> null
+
+// Returns the Exception instance being inspected
+Inspector::getException()
  #=> Exception
+
+// Returns the string name of the Exception being inspected
+// A faster way of doing get_class($inspector->getException())
+Inspector::getExceptionName()
+ #=> string
+
+// Returns the string message for the Exception being inspected
+// A faster way of doing $inspector->getException()->getMessage()
+Inspector::getExceptionMessage()
+ #=> string
+
+// Returns an iterator instance for all the frames in the stack
+// trace for the Exception being inspected.
+Inspector::getFrames()
+ #=> Whoops\Exception\FrameIterator
+```
+
+## <a name="frame"></a> `Whoops\Exception\Frame`
+
+The `Frame` class models a single frame in an exception's stack trace. You can use it to retrieve info about things such as frame context, file, line number. Additionally, you have available functionality to add comments to a frame, which is made available to other handlers.
+
+```php
+// Returns the file path for the file where this frame occured.
+// The optional $shortened argument allows you to retrieve a
+// shorter, human-readable file path for display.
+Frame::getFile( bool $shortened = false )
+ #=> string | null (Some frames do not have a file path)
+
+// Returns the line number for this frame
+Frame::getLine()
+ #=> int | null
+
+// Returns the class name for this frame, if it occured
+// within a class/instance.
+Frame::getClass()
+ #=> string | null
+
+// Returns the function name for this frame, if it occured
+// within a function/method
+Frame::getFunction()
+ #=> string | null
+
+// Returns an array of arguments for this frame. Empty if no
+// arguments were provided.
+Frame::getArgs()
+ #=> array
+
+// Returns the full file contents for the file where this frame
+// occured.
+Frame::getFileContents()
+ #=> string | null
+
+// Returns an array of lines for a file, optionally scoped to a
+// given range of line numbers. i.e: Frame::getFileLines(0, 3)
+// returns the first 3 lines after line 0 (1)
+Frame::getFileLines( int $start = 0, int $length = null)
+ #=> array | null
+
+// Adds a comment to this Frame instance. Comments are shared
+// with everything that can access the frame instance, obviously,
+// so they can be used for a variety of inter-operability purposes.
+// The context option can be used to improve comment filtering.
+Frame::addComment( string $comment, string $context = 'global' )
+ #=> null
+
+// Returns all comments for this instance optionally filtered by
+// a string context identifier.
+Frame::getComments( string $filter = null )
+ #=> array
 ```
