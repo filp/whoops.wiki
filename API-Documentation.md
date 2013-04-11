@@ -1,13 +1,15 @@
 # API Documentation
 
+- [`Whoops\Run`](#whoops-run)
+- [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract)
 
-## `Whoops\Run`
+## <a name="whoops-run"></a> `Whoops\Run`
 
 The `Run` class models an instance of an execution, and integrates the methods to control whoops' execution in that context, and control the handlers stack.
 
 ### Constants
 
-```java
+```php
 string Run::EXCEPTION_HANDLER // (name for exception handler method)
 string Run::ERROR_HANDLER     // (name for error handler method)
 string Run::SHUTDOWN_HANDLER  // (name for shutdown handler method)
@@ -15,7 +17,7 @@ string Run::SHUTDOWN_HANDLER  // (name for shutdown handler method)
 
 ### Methods
 
-```java
+```php
 // Pushes a new handler to the stack of handlers
 Run::pushHandler( Whoops\HandlerInterface $handler )
  #=> Whoops\Run
@@ -63,3 +65,48 @@ Run::handleError( int $level, string $message, string $file = null, int $line = 
 // through the current stack:
 Run::handleShutdown()
  #=> null
+```
+
+## <a name="handler-abstract"></a> `Whoops\Handler\Handler` & `Whoops\Handler\HandlerInterface`
+
+This abstract class contains the base methods for concrete handler implementations. Custom handlers can extend it, or implement the `Whoops\Handler\HandlerInterface` interface.
+
+### Constants
+```php
+int Handler::DONE          // If returned from HandlerInterface::handle, does absolutely nothing.
+int Handler::LAST_HANDLER  // ...tells whoops to not execute any more handlers after this one.
+int Handler::QUIT          // ...tells whoops to quit script execution immediately.
+```
+
+### Methods
+
+```php
+// Custom handlers should expose this method, which will be called once an
+// exception needs to be handled. The Handler::* constants can be used to
+// signal the underlying logic as to what to do next.
+HandlerInterface::handle()
+ #=> null | int
+
+// Sets the Run instance for this handler
+HandlerInterface::setRun( Whoops\Run $run)
+ #=> null
+
+// Sets the Inspector instance for this handler
+HandlerInterface::setInspector( Whoops\Exception\Inspector $inspector)
+ #=> null
+
+// Sets the Exception for this handler to handle
+HandlerInterface::setException( Exception $exception )
+ #=> null
+
+
+** GETTERS **
+Handler::getRun()
+ #=> Whoops\Run
+
+Handler::getInspector()
+ #=> Whoops\Exception\Inspector
+
+Handler::getException()
+ #=> Exception
+```
