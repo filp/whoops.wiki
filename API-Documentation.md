@@ -8,7 +8,7 @@
 
 ### Core Handlers:
 - [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
-- [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload, and can intelligently output it for AJAX requests
+- [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload
 
 # Core Classes:
 
@@ -241,14 +241,14 @@ The `JSON` body has the following format:
     "file": "/var/project/foo/bar.php",
     "line": 22,
 
-     // if JsonResponseHandler::addTraceToOutput(true):
+     # if JsonResponseHandler::addTraceToOutput(true):
      "trace": [
         { "file": "/var/project/foo/index.php",
           "line": 157,
           "function": "handleStuffs",
           "class": "MyApplication\DoerOfThings",
           "args": [ true, 10, "yay method arguments" ] },
-        // ...
+        # ... more frames here ...
      ]
   }
 }
