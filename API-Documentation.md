@@ -9,6 +9,7 @@
 ### Core Handlers:
 - [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
 - [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload
+- [`Whoops\Handler\PrettyPageHandler`](#handler-pretty) - Outputs a detailed, fancy error page
 
 # Core Classes:
 
@@ -260,14 +261,83 @@ The `JSON` body has the following format:
 
 // Should detailed stack trace output also be added to the
 // JSON payload body?
-JsonResponseHandler::addTraceToOutput( $yes = null )
+JsonResponseHandler::addTraceToOutput( bool $yes = null )
  #=> bool
 
 // Should output only be sent if the current request is an
 // AJAX request?
-JsonResponseHandler::onlyForAjaxRequests( $yes = null )
+JsonResponseHandler::onlyForAjaxRequests( bool $yes = null )
  #=> bool
 
 JsonResponseHandler::handle()
  #=> int | null 
+```
+
+## <a name="handler-pretty"></a> `Whoops\Handler\PrettyPageHandler`
+
+The `PrettyPageHandler` generates a fancy, detailed error page which includes code views for all frames in the stack trace, environment details, etc. Super neat. It produces a bundled response string that does not require any further HTTP requests, so it's fit to work on pretty much any environment and framework that speaks back to a browser, without you having to explicitly hook it up to your framework/project's routing mechanisms.
+
+### Methods
+
+```php
+// Adds a key=>value table of arbitrary data, labeled by $label, to
+// the output. Useful where you want to display contextual data along
+// with the error, about your application or project.
+PrettyPageHandler::addDataTable( string $label, array $data )
+ #=> null
+
+// Returns all data tables registered with this handler. Optionally
+// accepts a string label, and will only return the data under that
+// label.
+PrettyPageHandler::getDataTables( string $label = null )
+ #=> array | array[]
+
+// Sets the title for the error page
+PrettyPageHandler::setPageTitle( string $title )
+ #=> null
+
+// Returns the title for the error page
+PrettyPageHandler::getPageTitle()
+ #=> string
+
+// Returns a string path to the location where resources
+// used by this handler are stored - the template and CSS
+// files. 
+PrettyPageHandler::getResourcesPath()
+ #=> string
+
+// Sets a string path to the location of resources for the
+// handler. Useful if you want to roll your own template
+// file (pretty-template.php and pretty-page.css) while
+// still using the logic this handler provides
+PrettyPageHandler::setResourcesPath( string $resourcesPath )
+ #=> null
+
+// Sets an editor to use to open referenced files, either by
+// a string identifier, or as an arbitrary callable that returns
+// a string that can be used as an href attribute.
+// Available built-in editors are:
+// - sublime
+// - emacs
+// - textmate
+// - macvim
+PrettyPageHandler::setEditor( string $editor )
+PrettyPageHandler::setEditor( function($file, $line) { return string } )
+ #=> null
+
+// Similar to PrettyPageHandler::setEditor, but allows you
+// to name your custom editor, thus sharing it with the
+// rest of the application. Useful if, for example, you integrate
+// Whoops into your framework or library, and want to share
+// support for extra editors with the end-user.
+// 
+// $resolver may be a callable, like with ::setEditor, or a string
+// with placeholders %file and %line.
+// For example:
+// $handler->addEditor('whatevs', 'whatevs://open?file=file://%file&line=%line')
+PrettyPageHandler::addEditor( string $editor, $resolver )
+ #=> null
+
+PrettyPageHandler::handle()
+ #=> int | null
 ```
