@@ -1,9 +1,9 @@
 # API Documentation
 
-- [`Whoops\Run`](#whoops-run)
-- [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract)
-- [`Whoops\Exception\Inspector`](#inspector)
-- [`Whoops\Exception\Frame`](#frame)
+- [`Whoops\Run`](#whoops-run) - The main `Whoops` class - represents the stack and current execution
+- [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract) - Abstract representation of a Handler, and utility methods
+- [`Whoops\Exception\Inspector`](#inspector) - Exposes methods to inspect an exception
+- [`Whoops\Exception\Frame`](#frame) - Exposes methods to expose a single stack trace frame from an exception
 
 ## <a name="whoops-run"></a> `Whoops\Run`
 
