@@ -8,6 +8,7 @@
 
 ### Core Handlers:
 - [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
+- [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload, and can intelligently output it for AJAX requests
 
 # Core Classes:
 
@@ -216,9 +217,57 @@ $run->popHandler() // #=> Whoops\Handler\CallbackHandler
 ### Methods
 
 ```php
+// Accepts any valid callable
+// For example, a closure, a string function name, an array
+// in the format array($class, $method)
 CallbackHandler::__construct( $callable )
  #=> null
 
 CallbackHandler::handle()
  #=> int | null
+```
+
+## <a name="handler-json"></a> `Whoops\Handler\JsonResponseHandler`
+
+The `JsonResponseHandler`, upon receiving an exception to handle, simply constructs a `JSON` payload, and outputs it. Methods are available to control the detail of the output, and if it should only execute for AJAX requests - paired with another handler under it, such as the `PrettyPageHandler`, it allows you to have meaningful output for both regular and AJAX requests. Neat!
+
+The `JSON` body has the following format:
+
+```json
+{
+  "error": {
+    "type": "RuntimeException",
+    "message": "Something broke!",
+    "file": "/var/project/foo/bar.php",
+    "line": 22,
+
+     // if JsonResponseHandler::addTraceToOutput(true):
+     "trace": [
+        { "file": "/var/project/foo/index.php",
+          "line": 157,
+          "function": "handleStuffs",
+          "class": "MyApplication\DoerOfThings",
+          "args": [ true, 10, "yay method arguments" ] },
+        // ...
+     ]
+  }
+}
+```
+
+### Methods
+
+```php
+
+// Should detailed stack trace output also be added to the
+// JSON payload body?
+JsonResponseHandler::addTraceToOutput( $yes = null )
+ #=> bool
+
+// Should output only be sent if the current request is an
+// AJAX request?
+JsonResponseHandler::onlyForAjaxRequests( $yes = null )
+ #=> bool
+
+JsonResponseHandler::handle()
+ #=> int | null 
 ```
