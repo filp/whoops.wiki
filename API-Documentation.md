@@ -1,9 +1,15 @@
 # API Documentation
 
+### Core Classes:
 - [`Whoops\Run`](#whoops-run) - The main `Whoops` class - represents the stack and current execution
 - [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract) - Abstract representation of a Handler, and utility methods
 - [`Whoops\Exception\Inspector`](#inspector) - Exposes methods to inspect an exception
 - [`Whoops\Exception\Frame`](#frame) - Exposes methods to inspect a single stack trace frame from an exception
+
+### Core Handlers:
+- [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
+
+# Core Classes:
 
 ## <a name="whoops-run"></a> `Whoops\Run`
 
@@ -136,6 +142,8 @@ Inspector::getFrames()
 
 The `Frame` class models a single frame in an exception's stack trace. You can use it to retrieve info about things such as frame context, file, line number. Additionally, you have available functionality to add comments to a frame, which is made available to other handlers.
 
+### Methods
+
 ```php
 // Returns the file path for the file where this frame occured.
 // The optional $shortened argument allows you to retrieve a
@@ -184,4 +192,33 @@ Frame::addComment( string $comment, string $context = 'global' )
 // a string context identifier.
 Frame::getComments( string $filter = null )
  #=> array
+```
+
+# Core Handlers
+
+## <a name="handler-callback"></a> `Whoops\Handler\CallbackHandler`
+
+The `CallbackHandler` handler wraps regular PHP closures as valid handlers. Useful for quick prototypes or simple handlers. **When you pass a closure to `Run::pushHandler`, it's automatically converted to a `CallbackHandler` instance.
+
+```php
+<?php
+
+use Whoops\Handler\Handler;
+
+$run->pushHandler(function($exception, $inspector, $run) {
+    var_dump($exception->getMessage());
+    return Handler::DONE;
+});
+
+$run->popHandler() // #=> Whoops\Handler\CallbackHandler
+```
+
+### Methods
+
+```php
+CallbackHandler::__construct( $callable )
+ #=> null
+
+CallbackHandler::handle()
+ #=> int | null
 ```
