@@ -187,6 +187,8 @@ Frame::getFileLines( int $start = 0, int $length = null)
 // with everything that can access the frame instance, obviously,
 // so they can be used for a variety of inter-operability purposes.
 // The context option can be used to improve comment filtering.
+// Additionally, if frames contain URIs, the PrettyPageHandler
+// will automagically convert them to clickable anchor elements.
 Frame::addComment( string $comment, string $context = 'global' )
  #=> null
 
