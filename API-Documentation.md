@@ -57,14 +57,22 @@ Run::unregister()
 Run::allowQuit( $allowQuit = null )
  #=> bool
 
+// If true, allows Whoops to send output produced by handlers directly
+// to the client. You'll want to set this to false if you want to
+// package the handlers' response into your HTTP response abstraction
+// or something (default: true)
+Run::writeToOutput( $send = null)
+ #=> bool
+
 // ** HANDLERS **
 // These are semi-internal methods that receive input from
 // PHP directly. If you know what you're doing, you can
 // also call them directly
 
-// Handles an exception with the current stack
+// Handles an exception with the current stack. Returns the
+// output produced by handlers.
 Run::handleException( Exception $exception )
- #=> null
+ #=> string
 
 // Handles an error with the current stack. Errors are
 // converted into SPL ErrorException instances
