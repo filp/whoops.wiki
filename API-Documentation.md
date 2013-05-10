@@ -210,7 +210,7 @@ Frame::getComments( string $filter = null )
 
 ## <a name="handler-callback"></a> `Whoops\Handler\CallbackHandler`
 
-The `CallbackHandler` handler wraps regular PHP closures as valid handlers. Useful for quick prototypes or simple handlers. **When you pass a closure to `Run::pushHandler`, it's automatically converted to a `CallbackHandler` instance.
+The `CallbackHandler` handler wraps regular PHP closures as valid handlers. Useful for quick prototypes or simple handlers. When you pass a closure to `Run::pushHandler`, it's automatically converted to a `CallbackHandler` instance.
 
 ```php
 <?php
