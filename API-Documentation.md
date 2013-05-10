@@ -296,6 +296,13 @@ The `PrettyPageHandler` generates a fancy, detailed error page which includes co
 PrettyPageHandler::addDataTable( string $label, array $data )
  #=> null
 
+// Similar to PrettyPageHandler::addDataTable, but accepts a callable
+// that will be called only when rendering an exception. This allows
+// you to gather additional data that may not be available very early
+// in the process.
+PrettyPageHandler::addDataTableCallback( string $label, callable $callback )
+ #=> null
+
 // Returns all data tables registered with this handler. Optionally
 // accepts a string label, and will only return the data under that
 // label.
