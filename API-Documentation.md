@@ -4,8 +4,8 @@
 - [`Whoops\Run`](#whoops-run) - The main `Whoops` class - represents the stack and current execution
 - [`Whoops\Handler\Handler` and `Whoops\Handler\HandlerInterface`](#handler-abstract) - Abstract representation of a Handler, and utility methods
 - [`Whoops\Exception\Inspector`](#inspector) - Exposes methods to inspect an exception
+- [`Whoops\Exception\FrameCollection](#frame-collection) - Exposes methods to work with a list of frames
 - [`Whoops\Exception\Frame`](#frame) - Exposes methods to inspect a single stack trace frame from an exception
-
 ### Core Handlers:
 - [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
 - [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload
@@ -148,9 +148,33 @@ Inspector::getFrames()
  #=> Whoops\Exception\FrameIterator
 ```
 
+## <a name="frame-collection"></a> `Whoops\Exception\FrameCollection`
+
+The `FrameCollection` class exposes a fluent interface to manipulate and examine a
+collection of `Frame` instances.
+
+`FrameCollection` objects are **serializable**.
+
+### Methods
+
+```php
+// Returns the number of frames in the collection
+// May also be called as count($frameCollection)
+FrameCollection::count()
+ #=> int
+
+// Filter the Frames in the collection with a callable.
+// The callable must accept a Frame object, and return
+// true to keep it in the collection, or false not to.
+FrameCollection::filter( callable $callable )
+ #=> FrameCollection
+```
+
 ## <a name="frame"></a> `Whoops\Exception\Frame`
 
 The `Frame` class models a single frame in an exception's stack trace. You can use it to retrieve info about things such as frame context, file, line number. Additionally, you have available functionality to add comments to a frame, which is made available to other handlers.
+
+`Frame` objects are **serializable**.
 
 ### Methods
 
