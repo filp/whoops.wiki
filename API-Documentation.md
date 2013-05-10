@@ -168,6 +168,14 @@ FrameCollection::count()
 // true to keep it in the collection, or false not to.
 FrameCollection::filter( callable $callable )
  #=> FrameCollection
+
+// See: array_map
+// The callable must accept a Frame object, and return
+// a Frame object, doesn't matter if it's the same or not
+// - will throw an UnexpectedValueException if something
+// else is returned.
+FrameCollection::map( callable $callable)
+ #=> FrameCollection
 ```
 
 ## <a name="frame"></a> `Whoops\Exception\Frame`
