@@ -6,6 +6,7 @@
 - [`Whoops\Exception\Inspector`](#inspector) - Exposes methods to inspect an exception
 - [`Whoops\Exception\FrameCollection`](#frame-collection) - Exposes methods to work with a list of frames
 - [`Whoops\Exception\Frame`](#frame) - Exposes methods to inspect a single stack trace frame from an exception
+
 ### Core Handlers:
 - [`Whoops\Handler\CallbackHandler`](#handler-callback) - Wraps regular closures as handlers
 - [`Whoops\Handler\JsonResponseHandler`](#handler-json) - Formats errors and exceptions as a JSON payload
