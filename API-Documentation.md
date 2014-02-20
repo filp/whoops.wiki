@@ -1,0 +1,1 @@
+Please refer to the [documentation in the source](https://github.com/filp/whoops/blob/master/docs/API%20Documentation.md).
