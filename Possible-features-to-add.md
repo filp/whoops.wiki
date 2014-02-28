@@ -2,6 +2,7 @@
 * Add a method to check server settings, say `checkProductionSettings`, that would check `display_errors`, and other settings.
 * [#133](https://github.com/filp/whoops/issues/133) Send a pretty email report. (EmailHandler)
 * Remove providers from the core
+* [#167](https://github.com/filp/whoops/issues/167) Interface to easily transform exceptions when the real information is hidden, such as in case of Twig.
 
 # PrettyPageHandler
 * [#34](https://github.com/filp/whoops/issues/34) Integration with Xdebug tools.
