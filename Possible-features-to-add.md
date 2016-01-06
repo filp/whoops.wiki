@@ -5,9 +5,12 @@
 * [#167](https://github.com/filp/whoops/issues/167) Interface to easily transform exceptions when the real information is hidden, such as in case of Twig.
 
 # PrettyPageHandler
+* [#15](https://github.com/filp/whoops/issues/15) Show function arguments.
 * [#34](https://github.com/filp/whoops/issues/34) Integration with Xdebug tools.
+* [#42](https://github.com/filp/whoops/issues/42) A REPL
 * [#106](https://github.com/filp/whoops/issues/106) Add information on common problems on PrettyPageHandler.
 * [#113](https://github.com/filp/whoops/issues/113) Simple stack trace in comments in the PrettyPageHandler head, and only send if Accept: html.
+* [#159](https://github.com/filp/whoops/issues/159) Link to search on Google or Stack Overflow.
 * Mobile layout support
 * Share/export feature to easily export exception message to a copy-paste-friendly format
 * Whoops JS API
