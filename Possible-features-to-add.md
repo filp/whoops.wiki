@@ -10,7 +10,6 @@
 * [#42](https://github.com/filp/whoops/issues/42) A REPL
 * [#106](https://github.com/filp/whoops/issues/106) Add information on common problems on PrettyPageHandler.
 * [#113](https://github.com/filp/whoops/issues/113) Simple stack trace in comments in the PrettyPageHandler head, and only send if Accept: html.
-* [#159](https://github.com/filp/whoops/issues/159) Link to search on Google or Stack Overflow.
 * Mobile layout support
 * Share/export feature to easily export exception message to a copy-paste-friendly format
 * Whoops JS API
