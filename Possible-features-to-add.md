@@ -4,7 +4,6 @@
 * [#167](https://github.com/filp/whoops/issues/167) Interface to easily transform exceptions when the real information is hidden, such as in case of Twig.
 
 # PrettyPageHandler
-* [#15](https://github.com/filp/whoops/issues/15) Show function arguments.
 * [#34](https://github.com/filp/whoops/issues/34) Integration with Xdebug tools.
 * [#42](https://github.com/filp/whoops/issues/42) A REPL
 * [#106](https://github.com/filp/whoops/issues/106) Add information on common problems on PrettyPageHandler.
