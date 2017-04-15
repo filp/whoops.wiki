@@ -12,3 +12,4 @@
 * Share/export feature to easily export exception message to a copy-paste-friendly format
 * Whoops JS API
 * Any way to remove sensitive data from display will **not** be added. (#119, #281). [Explanation](https://github.com/filp/whoops/pull/281#issuecomment-100309417).
+* [#490](https://github.com/filp/whoops/issues/490) Add DuckDuckGo search suggestion.
