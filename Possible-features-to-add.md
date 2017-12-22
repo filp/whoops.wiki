@@ -14,3 +14,4 @@
 * Any way to remove sensitive data from display will **not** be added. (#119, #281). [Explanation](https://github.com/filp/whoops/pull/281#issuecomment-100309417).
 * [#494](https://github.com/filp/whoops/issues/494) Nested blacklisting.
 * [#549](https://github.com/filp/whoops/issues/549) Detect frame source library.
+* [#556](https://github.com/filp/whoops/issues/556) Split PrettyPageHandler off
