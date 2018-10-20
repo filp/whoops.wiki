@@ -15,4 +15,3 @@
 * [#494](https://github.com/filp/whoops/issues/494) Nested blacklisting.
 * [#549](https://github.com/filp/whoops/issues/549) Detect frame source library.
 * [#556](https://github.com/filp/whoops/issues/556) Split PrettyPageHandler off
-* [#592](https://github.com/filp/whoops/issues/593) Display previous exception messages
