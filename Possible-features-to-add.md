@@ -16,3 +16,4 @@
 * [#494](https://github.com/filp/whoops/issues/494) Nested blacklisting.
 * [#549](https://github.com/filp/whoops/issues/549) Detect frame source library.
 * [#556](https://github.com/filp/whoops/issues/556) Split PrettyPageHandler off
+* [#700](https://github.com/filp/whoops/issues/700) Limit the number of frames shown to prevent browser crashes
